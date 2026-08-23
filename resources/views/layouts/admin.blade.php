@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Dashboard') — Tagamon Artha Selaras</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -57,12 +58,42 @@
             box-shadow: 0 6px 18px -6px rgba(225,58,46,.55);
         }
         .btn-primary:hover{ filter:brightness(1.06); }
+        nav[role="navigation"] { color: var(--muted); font-size: .8rem; }
+        nav[role="navigation"] a, nav[role="navigation"] span {
+            border-radius: .5rem !important;
+        }
+        nav[role="navigation"] a:hover { background: rgba(255,255,255,0.05); }
+
         .ticket-notch{
             background:
                 radial-gradient(circle at 0 50%, var(--ink) 8px, transparent 8.5px) left center,
                 radial-gradient(circle at 100% 50%, var(--ink) 8px, transparent 8.5px) right center;
             background-repeat:no-repeat; background-size:50% 100%;
         }
+
+        .form-label{ display:block; font-size:.8rem; font-weight:500; color:var(--muted); margin-bottom:.4rem; }
+        .form-input, .form-select, .form-textarea{
+            width:100%; background:var(--ink); border:1px solid var(--line); border-radius:.6rem;
+            padding:.6rem .8rem; font-size:.875rem; color:var(--text); outline:none; transition:.15s ease;
+        }
+        .form-input:focus, .form-select:focus, .form-textarea:focus{ border-color:var(--red); box-shadow:0 0 0 3px var(--red-dim); }
+        .form-error{ color:#f87171; font-size:.75rem; margin-top:.35rem; }
+        .btn-outline{
+            border:1px solid var(--line); color:var(--text); border-radius:.6rem;
+            padding:.6rem 1rem; font-size:.875rem; font-weight:500; transition:.15s ease;
+        }
+        .btn-outline:hover{ background:var(--panel-2); }
+        .badge{ display:inline-flex; align-items:center; gap:.35rem; padding:.3rem .65rem; border-radius:.5rem; font-size:.72rem; font-weight:600; }
+        .table-wrap table{ width:100%; font-size:.875rem; }
+        .table-wrap thead th{
+            text-align:left; font-size:.68rem; text-transform:uppercase; letter-spacing:.08em;
+            color:var(--muted); font-weight:600; padding:.7rem 1.1rem; border-bottom:1px solid var(--line);
+        }
+        .table-wrap tbody td{ padding:.85rem 1.1rem; border-bottom:1px solid var(--line); color:var(--text); }
+        .table-wrap tbody tr:last-child td{ border-bottom:none; }
+        .table-wrap tbody tr:hover{ background:rgba(255,255,255,0.02); }
+        .pagination-wrap nav{ color:var(--muted); }
+        .pagination-wrap nav span, .pagination-wrap nav a{ font-size:.8rem !important; }
     </style>
     @stack('styles')
 </head>
@@ -187,6 +218,7 @@
             </header>
 
             <main class="flex-1 p-4 sm:p-6">
+                @include('partials.alerts')
                 @yield('content')
             </main>
         </div>
